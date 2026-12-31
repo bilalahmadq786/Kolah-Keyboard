@@ -64,6 +64,8 @@ The Android phones, the iPhone and the iPad were emulators and simulators: the r
 | TextEdit on the Mac, font installed | a document with Kolah Sans and Kolah Elegant | **the cap** |
 | Clipboard of Android, iPhone, iPad, Mac | copied and read again | all characters the same |
 
+![Copied in Kolah Keyboard and pasted in Chrome, on Android 9, 13, 16 and 17](pictures/paste.png)
+
 ![On the iPhone: an app with the fonts inside, Messages, and Safari](pictures/iphone.png)
 
 **WhatsApp was not tested here.** It needs a telephone number and a real phone. What is known about it: it
