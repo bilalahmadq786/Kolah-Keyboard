@@ -8,13 +8,18 @@ there is a file to install or to put into an application (fonts/ttf) and one for
 """
 
 import json
+import os
 from io import BytesIO
 from pathlib import Path
 
 from add_cap import add_cap, rename
 from fontTools import subset
 from fontTools.ttLib import TTFont
+from fontTools.ttLib.tables.otBase import USE_HARFBUZZ_REPACKER
 from fontTools.varLib import instancer
+
+# A font holds the date on which it was made. With a fixed one, everybody makes exactly the same files.
+os.environ.setdefault("SOURCE_DATE_EPOCH", "1798675200")
 
 FONTS = Path(__file__).resolve().parent.parent
 FAMILIES = json.loads((FONTS / "families.json").read_text(encoding="utf-8"))["families"]
@@ -40,6 +45,7 @@ def smaller(font, ranges):
     options.notdef_outline = True
     options.glyph_names = True
     options.recalc_bounds = True
+    options.harfbuzz_repacker = False
     options.drop_tables += ["DSIG", "meta"]
     cutter = subset.Subsetter(options)
     cutter.populate(unicodes=[code for first, last in ranges for code in range(first, last + 1)])
@@ -56,6 +62,8 @@ def build():
             smaller(one_weight(family, place), ranges).save(plain)
             for blue in (False, True):
                 font = TTFont(plain)
+                # Packed in one way only, whether HarfBuzz is installed or not.
+                font.cfg[USE_HARFBUZZ_REPACKER] = False
                 name = family["name"] + (" Blue" if blue else "")
                 grow = family.get("grow", 1.0) * (1.08 if "Bold" in style else 1.0)
                 rename(add_cap(font, blue, grow), name, style, family["based_on"])

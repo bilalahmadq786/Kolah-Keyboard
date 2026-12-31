@@ -10,7 +10,7 @@ import unicodedata
 from pathlib import Path
 
 import uharfbuzz
-from add_cap import LETTERS, Points, dot_of
+from add_cap import CIRCLE, LETTERS, Points, dot_of
 from fontTools.ttLib import TTFont
 
 FONTS = Path(__file__).resolve().parent.parent
@@ -45,7 +45,9 @@ def problems_of(path):
     blue = "COLR" in font
     found = []
     say = lambda letter, what: found.append(f"{path.stem} {letter}: {what}")
-    for letter in LETTERS:
+    if blue and face.contours(font.getGlyphOrder()[1]):
+        say("glyph 1", "Windows would draw it below every cap")
+    for letter in LETTERS + CIRCLE:
         (plain,), (width,) = face.shape(letter)
         names, widths = face.shape(letter + CAP)
         if len(names) != 1 or not names[0].endswith(".kolah"):
@@ -99,7 +101,7 @@ def main():
     paths = sorted((FONTS / "ttf").glob("*.ttf"))
     found = [problem for path in paths for problem in problems_of(path)]
     print("\n".join(found))
-    print(f"HarfBuzz {uharfbuzz.version_string()}: {len(paths)} fonts, {len(paths) * len(LETTERS)} letters, {len(found)} problems")
+    print(f"HarfBuzz {uharfbuzz.version_string()}: {len(paths)} fonts, {len(paths) * len(LETTERS + CIRCLE)} letters, {len(found)} problems")
     sys.exit(1 if found or not paths else 0)
 
 

@@ -3,6 +3,8 @@
     python fonts/tools/add_cap.py MyFont.ttf "My Family with Cap" out/          in the colour of the text
     python fonts/tools/add_cap.py MyFont.ttf "My Family with Cap" out/ --blue   in blue
 
+A font with several weights is cut to one weight first, as fonts/tools/build.py does it.
+
 The cap is typed as a letter and the invisible character U+034F after it (docs/encoding.md). In the
 font, letter and character together become one drawing that holds both. So the cap cannot slip away
 from its letter, whatever a program knows of marks and anchors, and nothing has to be placed by hand:
@@ -11,6 +13,7 @@ the tool finds the top of each letter in its outline.
 
 import argparse
 import copy
+import math
 import unicodedata
 from pathlib import Path
 
@@ -25,6 +28,7 @@ from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.reverseContourPen import ReverseContourPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont, newTable
+from fontTools.ttLib.reorderGlyphs import reorderGlyphs
 from fontTools.ttLib.tables import otTables as ot
 from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphComponent
 
@@ -32,6 +36,8 @@ CAP = 0x034F
 # How the first version wrote the cap. The fonts still read it, the keyboard no longer writes it.
 FIRST_VERSION_HAT = 0x0302
 LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+# On this circle a mark is shown when it stands alone, for example on the keys of a keyboard.
+CIRCLE = "\u25CC"
 PALETTE = {"white": "#FFFFFF", "navy": "#062C86", "royal": "#0B55DA", "sky": "#1FA2FF"}
 TEXT_COLOUR = 0xFFFF
 # How far below its highest point a letter is looked at, to find the middle of its head.
@@ -126,7 +132,7 @@ class Maker:
         self.order = list(font.getGlyphOrder())
         self.made = []
 
-    def add(self, name, glyph, width=0):
+    def add(self, name, glyph, width=0, like=None):
         glyf = self.font["glyf"]
         self.order.append(name)
         glyf.glyphs[name] = glyph
@@ -134,6 +140,12 @@ class Maker:
         self.font.setGlyphOrder(self.order)
         glyph.recalcBounds(glyf)
         self.font["hmtx"].metrics[name] = (width, getattr(glyph, "xMin", 0) or 0)
+        if "vmtx" in self.font:
+            # Fonts of East Asia also know where a letter stands in a line that runs down.
+            down = self.font["vmtx"].metrics
+            advance, above = down[like] if like else (self.size, 0)
+            higher = glyph.yMax - glyf[like].yMax if like else 0
+            down[name] = (advance, above - higher)
         self.made.append(name)
         return name
 
@@ -147,7 +159,7 @@ class Maker:
             component.glyphName, component.x, component.y = part, round(x), round(y)
             component.flags = 0x0004 | 0x0400 | (0x0200 if keeps_width else 0)
             glyph.components.append(component)
-        return self.add(name, glyph, width)
+        return self.add(name, glyph, width, parts[0][0])
 
 
 def straighten(font):
@@ -174,6 +186,44 @@ def straighten(font):
         if shape.numberOfContours:
             shape.recalcBounds(glyf)
             metrics[name] = (metrics[name][0], shape.xMin)
+
+
+def empty_first(font):
+    """Windows draws glyph number 1 in black below every letter with colours (DirectWrite, seen on
+    Windows Server 2025). So an empty one must stand there, and the space is empty in every font."""
+    order, space = list(font.getGlyphOrder()), number_of(font, 0x20)
+    if order[1] != space:
+        order.remove(space)
+        order.insert(1, space)
+        reorderGlyphs(font, order)
+
+
+def add_circle(make, letters):
+    """The circle of dots, as wide as the o, so that every mark sits on it as it sits on the o."""
+    font, scale = make.font, make.size / 1000
+    o = letters["o"]
+    shape, width = font["glyf"][o], font["hmtx"].metrics[o][0]
+    x, y = (shape.xMin + shape.xMax) / 2, (shape.yMin + shape.yMax) / 2
+    dot = 27 * scale
+    far = (shape.yMax - shape.yMin) / 2 - dot
+    dots = [
+        cap_shape.ellipse(x + far * math.sin(turn * math.pi / 6), y + far * math.cos(turn * math.pi / 6), dot, dot)
+        for turn in range(12)
+    ]
+    name = make.add("uni25CC", glyph_of(quadratic(dots), 1), width)
+    encode(font, ord(CIRCLE), name)
+    if "GDEF" in font and font["GDEF"].table.GlyphClassDef:
+        font["GDEF"].table.GlyphClassDef.classDefs[name] = 1
+    for lookup in font["GPOS"].table.LookupList.Lookup if "GPOS" in font else []:
+        for table in lookup.SubTable:
+            table = getattr(table, "ExtSubTable", table)
+            if type(table).__name__ == "MarkBasePos" and o in table.BaseCoverage.glyphs:
+                record = table.BaseArray.BaseRecord[table.BaseCoverage.glyphs.index(o)]
+                # A new drawing stands behind all others, and so does its place in this list.
+                table.BaseCoverage.glyphs.append(name)
+                table.BaseArray.BaseRecord.append(copy.deepcopy(record))
+                table.BaseArray.BaseCount = len(table.BaseArray.BaseRecord)
+    return name
 
 
 def number_of(font, character):
@@ -314,10 +364,15 @@ def add_cap(font, blue=False, grow=1.0):
     if "glyf" not in font:
         raise ValueError("Only fonts with TrueType outlines (.ttf) can take the cap")
     straighten(font)
+    if blue:
+        empty_first(font)
     make = Maker(font)
     size, scale = make.size, make.size / 1000 * grow
     glyphs, widths = font.getGlyphSet(), font["hmtx"].metrics
-    letters = {letter: number_of(font, ord(letter)) for letter in LETTERS}
+    letters = {letter: number_of(font, ord(letter)) for letter in LETTERS + CIRCLE}
+    if not letters[CIRCLE]:
+        letters[CIRCLE] = add_circle(make, letters)
+        glyphs = font.getGlyphSet()
     heads = {letter: head_of(glyphs, name, size) for letter, name in letters.items() if name}
 
     solid, holes = cap_shape.INK
@@ -333,6 +388,7 @@ def add_cap(font, blue=False, grow=1.0):
     if not joiner:
         nothing = Glyph()
         nothing.numberOfContours = 0
+        nothing.yMax = 0
         joiner = make.add("uni034F", nothing)
         encode(font, CAP, joiner)
     font["hmtx"].metrics[joiner] = (0, 0)
