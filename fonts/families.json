@@ -1,0 +1,81 @@
+{
+  "families": [
+    {
+      "name": "Kolah Sans",
+      "kind": "modern",
+      "based_on": "Plus Jakarta Sans",
+      "source": "PlusJakartaSans[wght].ttf",
+      "styles": { "Regular": { "wght": 400 }, "Bold": { "wght": 800 } }
+    },
+    {
+      "name": "Kolah Phone",
+      "kind": "like the letters of Android",
+      "based_on": "Roboto",
+      "source": "Roboto[wdth,wght].ttf",
+      "styles": { "Regular": { "wght": 400 }, "Bold": { "wght": 700 } }
+    },
+    {
+      "name": "Kolah Screen",
+      "kind": "like the letters of iPhone and Mac",
+      "based_on": "Inter",
+      "source": "Inter[opsz,wght].ttf",
+      "styles": { "Regular": { "wght": 400 }, "Bold": { "wght": 700 } }
+    },
+    {
+      "name": "Kolah Office",
+      "kind": "as wide as Arial",
+      "based_on": "Arimo",
+      "source": "Arimo[wght].ttf",
+      "styles": { "Regular": { "wght": 400 }, "Bold": { "wght": 700 } }
+    },
+    {
+      "name": "Kolah Book",
+      "kind": "serif, for reading",
+      "based_on": "Lora",
+      "source": "Lora[wght].ttf",
+      "styles": { "Regular": { "wght": 400 }, "Bold": { "wght": 700 } }
+    },
+    {
+      "name": "Kolah Elegant",
+      "kind": "serif, for titles",
+      "based_on": "Playfair Display",
+      "source": "PlayfairDisplay[wght].ttf",
+      "styles": { "Regular": { "wght": 400 }, "Bold": { "wght": 800 } }
+    },
+    {
+      "name": "Kolah Round",
+      "kind": "round and friendly",
+      "based_on": "Fredoka",
+      "source": "Fredoka[wdth,wght].ttf",
+      "styles": { "Regular": { "wght": 400 }, "Bold": { "wght": 600 } }
+    },
+    {
+      "name": "Kolah Hand",
+      "kind": "written by hand",
+      "based_on": "Kalam",
+      "styles": { "Regular": { "file": "Kalam-Regular.ttf" }, "Bold": { "file": "Kalam-Bold.ttf" } }
+    },
+    {
+      "name": "Kolah Script",
+      "kind": "joined handwriting",
+      "based_on": "Courgette",
+      "source": "Courgette-Regular.ttf",
+      "styles": { "Regular": {} }
+    },
+    {
+      "name": "Kolah Code",
+      "kind": "every letter equally wide",
+      "based_on": "JetBrains Mono",
+      "source": "JetBrainsMono[wght].ttf",
+      "styles": { "Regular": { "wght": 400 }, "Bold": { "wght": 800 } }
+    },
+    {
+      "name": "Kolah Persian",
+      "kind": "English together with Persian and Arabic",
+      "based_on": "Vazirmatn",
+      "source": "Vazirmatn[wght].ttf",
+      "arabic": true,
+      "styles": { "Regular": { "wght": 400 }, "Bold": { "wght": 700 } }
+    }
+  ]
+}

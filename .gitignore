@@ -1,0 +1,14 @@
+# Android
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+.idea/
+*.iml
+# Python
+__pycache__/
+# keys never belong here
+*.jks
+*.keystore
+*.p12
