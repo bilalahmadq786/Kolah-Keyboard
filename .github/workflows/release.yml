@@ -10,7 +10,27 @@ permissions:
   contents: write
 
 jobs:
+  # Somebody who publishes a version by hand on GitHub creates its tag as well. Then nothing is left to do.
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      published: ${{ steps.look.outputs.published }}
+    steps:
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "$GITHUB_REF_NAME is on the page Releases already."
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          fi
+
   release:
+    needs: look
+    if: needs.look.outputs.published != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
