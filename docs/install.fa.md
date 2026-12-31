@@ -4,7 +4,7 @@
 
 ## نصب در گوشی اندروید (اندروید ۸ به بالا)
 
-1. در گوشی صفحهٔ [Releases](https://github.com/bilalahmadq786/Kolah-Keyboard/releases/latest) را باز کنید و فایل `Kolah-Keyboard-1.0.apk` را بگیرید.
+1. در گوشی فایل [`Kolah-Keyboard-1.0.apk`](https://github.com/bilalahmadq786/Kolah-Keyboard/raw/main/download/Kolah-Keyboard-1.0.apk) را بگیرید.
 2. فایل را باز کنید. اندروید می‌پرسد که آیا مرورگر اجازه دارد برنامه نصب کند. اجازه بدهید و «نصب» را بزنید.
 3. اگر Play Protect هشدار داد که برنامه را نمی‌شناسد، «جزئیات بیشتر» و بعد «نصب در هر صورت» را بزنید. این هشدار برای هر برنامه‌ای می‌آید که از Google Play نیست.
 4. برنامهٔ «کیبورد کلاه» را باز کنید.

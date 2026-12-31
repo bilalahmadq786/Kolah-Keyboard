@@ -4,8 +4,7 @@
 
 ## On an Android phone (Android 8 or newer)
 
-1. On the phone, open [Releases](https://github.com/bilalahmadq786/Kolah-Keyboard/releases/latest) and get the
-   file `Kolah-Keyboard-1.0.apk`.
+1. On the phone, download [`Kolah-Keyboard-1.0.apk`](https://github.com/bilalahmadq786/Kolah-Keyboard/raw/main/download/Kolah-Keyboard-1.0.apk).
 2. Open the file. Android asks whether the browser may install apps. Allow it and press Install.
 3. If Play Protect says that it does not know the app, press "More details" and "Install anyway". This
    warning comes for every app that is not from Google Play.

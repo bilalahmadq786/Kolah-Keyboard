@@ -29,8 +29,8 @@ their fonts have no graduation cap, and they do not let anybody add one.
 
 ## Install
 
-- **Keyboard:** the `.apk` under [Releases](https://github.com/bilalahmadq786/Kolah-Keyboard/releases), for
-  Android 8 and newer. Step by step, with a test in WhatsApp: [docs/install.md](docs/install.md)
+- **Keyboard:** [`Kolah-Keyboard-1.0.apk`](https://github.com/bilalahmadq786/Kolah-Keyboard/raw/main/download/Kolah-Keyboard-1.0.apk),
+  for Android 8 and newer. Step by step, with a test in WhatsApp: [docs/install.md](docs/install.md)
   ([فارسی](docs/install.fa.md)).
 - **Fonts:** [`fonts/ttf`](fonts/ttf) and [`fonts/web`](fonts/web). How to use them in an app for iPhone,
   iPad or Android, on a website, on Windows and on a Mac: [docs/fonts.md](docs/fonts.md).
@@ -59,6 +59,7 @@ fonts/        ttf and web: the finished fonts · sources: the originals · licen
 samples/apple/      a small app for iPhone and iPad with the fonts inside
 tests/        the cap on Android, iPhone, iPad, Mac, Windows and in browsers
 docs/         encoding · compatibility · fonts · installation · release
+download/     the finished app
 index.html    the test page
 ```
 

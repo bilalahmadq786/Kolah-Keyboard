@@ -28,6 +28,9 @@ After that, raise `versionCode` and `versionName` in `app/build.gradle.kts` and 
 The workflow [`release.yml`](../.github/workflows/release.yml) tests, builds and signs the app and puts it
 on the page Releases, together with the fonts.
 
+The guides link to the file in [`download/`](../download). Put the new version there too, and change its name
+in the guides and its SHA-256 in `download/README.md`.
+
 ## On your own computer
 
 ```bash

@@ -25,7 +25,7 @@
 
 ## نصب
 
-- **کیبورد:** فایل `apk` در صفحهٔ [Releases](https://github.com/bilalahmadq786/Kolah-Keyboard/releases)، برای اندروید ۸ به بالا. [راهنمای قدم به قدم](docs/install.fa.md)
+- **کیبورد:** فایل [`Kolah-Keyboard-1.0.apk`](https://github.com/bilalahmadq786/Kolah-Keyboard/raw/main/download/Kolah-Keyboard-1.0.apk)، برای اندروید ۸ به بالا. [راهنمای قدم به قدم](docs/install.fa.md)
 - **فونت‌ها:** پوشه‌های [`fonts/ttf`](fonts/ttf) و [`fonts/web`](fonts/web). راه استفاده در برنامهٔ آیفون، آیپد و اندروید، در وب‌سایت، ویندوز و مک: [fonts.md](docs/fonts.md)
 
 ![یازده فونت، هر کدام معمولی، ضخیم و آبی](docs/pictures/fonts.png)
