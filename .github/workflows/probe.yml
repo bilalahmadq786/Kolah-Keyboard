@@ -1,0 +1,9 @@
+name: Probe
+on: { push: { branches: [probe] } }
+permissions: { contents: read }
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: nproc; free -g | head -2; ls -l /dev/kvm; ls "$ANDROID_HOME" "$ANDROID_HOME/build-tools" "$ANDROID_HOME/platforms"; java -version
