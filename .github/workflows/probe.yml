@@ -4,6 +4,20 @@ permissions: { contents: read }
 jobs:
   linux:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
-      - run: nproc; free -g | head -2; ls -l /dev/kvm; ls "$ANDROID_HOME" "$ANDROID_HOME/build-tools" "$ANDROID_HOME/platforms"; java -version
+      - run: |
+          nproc; free -g | head -2; ls -l /dev/kvm; echo "$ANDROID_HOME"; ls "$ANDROID_HOME" "$ANDROID_HOME/build-tools" "$ANDROID_HOME/platforms"; java -version; gradle --version | head -4
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list 2>/dev/null | grep -E "system-images;android-(26|28|30|33|34|35|36|37)[^;]*;(default|google_apis|google_apis_playstore|google_atd|aosp_atd);x86_64" | awk '{print $1}'
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers; uname -m; xcodebuild -version; xcrun simctl list runtimes; xcrun simctl list devices available | head -40; python3 --version
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - shell: pwsh
+        run: |
+          [System.Environment]::OSVersion.Version; python --version; Get-ChildItem C:\Windows\Fonts\segoeui*.ttf, C:\Windows\Fonts\arial*.ttf | Select-Object Name; (Get-Item "C:\Program Files\Google\Chrome\Application\chrome.exe").VersionInfo.ProductVersion
