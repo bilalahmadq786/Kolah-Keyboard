@@ -1,0 +1,50 @@
+# Draws the cap with the text engines and browsers of every system, and keeps the pictures.
+name: Platforms
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ["fonts/ttf/**", "fonts/web/**", "samples/apple/**", "tests/apple/**", "tests/windows/**", "tests/web/**", "tests/*.py"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: platforms-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apple:
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # Any Mac will do. These two are the ones that GitHub usually has free.
+        mac: [macos-26-intel, macos-15-intel]
+    steps:
+      - uses: actions/checkout@v7
+      - run: tests/apple/run.sh out/${{ matrix.mac }}
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/python" && "$RUNNER_TEMP/python/bin/pip" install -q pillow
+          "$RUNNER_TEMP/python/bin/python" tests/judge.py out/${{ matrix.mac }}
+        if: always()
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.mac }}
+          path: out/${{ matrix.mac }}
+
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: tests/windows/run.ps1
+      - run: python -m pip install -q pillow; python tests/judge.py out/windows
+        if: always()
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: windows
+          path: out/windows

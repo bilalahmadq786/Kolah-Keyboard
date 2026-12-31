@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kolah cap tester</title>
+<meta name="claude:search" content="A type specimen and test page for the Kolah fonts, which draw a graduation cap on a letter. You write a word in large letters, put a cap on any letter, change between eleven fonts in black or blue, copy the text and paste text from another app to see which characters arrived. White page with a royal blue band, in Persian and English." />
+<style>
+:root{--bg:#fff;--ink:#0b0b0f;--soft:#5a5f6e;--line:#d9dce4;--field:#0b46c9;--on:#fff;--hot:#1fa2ff}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0f1f);--ink:light-dark(#0b0b0f,#f3f6ff);--soft:light-dark(#5a5f6e,#a9b3cc);--line:light-dark(#d9dce4,#2a3350)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Vazirmatn,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+[lang=en] body{line-height:1.55}
+.band{padding:36px 5vw;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.band>*{max-width:1240px;margin-left:auto;margin-right:auto}
+h1{font-size:34px;font-size:clamp(32px,6vw,52px);line-height:1.15;margin:0;font-weight:700}
+h2{font-size:28px;font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 auto .5em;font-weight:700}
+p{max-width:68ch;margin-top:0;margin-bottom:1em}.band>p{max-width:1240px}
+button{font:inherit;font-weight:600;font-size:16px;line-height:1.3;min-height:48px;padding:10px 18px;border-radius:10px;border:2px solid var(--line);background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+code{font:600 15px/1.7 "Kolah Code",ui-monospace,monospace;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:0!important}.top header{display:flex;gap:16px;justify-content:space-between;align-items:start}
+#word{display:block;width:100%;margin-top:.1em;padding:0;border:0;background:none;color:inherit;text-align:center;direction:ltr;font-size:20vw;font-size:clamp(68px,20vw,270px);line-height:1.62;height:1.62em}
+#word:focus{outline:0;box-shadow:inset 0 -4px var(--hot)}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;padding:14px 0 24px}.tools button{margin:5px}
+#cap{background:var(--field);border-color:var(--field);color:var(--on)}
+#cap b{font:700 30px/1 "Kolah Sans";margin-inline-end:6px}
+</style>
+<section class="band top">
+  <header><h1 data-t="title">A cap for any letter</h1><button id="language" lang="fa">فارسی</button></header>
+  <input id="word" value="MOJi&#x34F;LM" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your word" data-label="word" />
+  <div class="tools">
+    <button id="cap"><b aria-hidden="true">&#x25CC;&#x34F;</b><span data-t="cap">Cap on this letter</span></button>
+    <button id="copy" data-t="copy">Copy the text</button>
+    <button id="black" aria-pressed="true" data-t="black">Black</button>
+    <button id="blue" aria-pressed="false" data-t="blue">Blue</button>
+    <button id="bold" aria-pressed="true" data-t="bold">Bold</button>
+  </div>
+</section>
+
+<style>
+.two{background:var(--field);color:var(--on)}
+.two .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));grid-gap:30px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,4vw,56px)}
+.two output{display:block;direction:ltr;text-align:start;font-size:52px;font-size:clamp(44px,9vw,92px);line-height:1.6;overflow-wrap:anywhere}
+.two .pair p{margin:0}.two code{display:block;margin-top:18px;color:#cfe4ff}
+</style>
+<section class="band two">
+  <h2 data-t="same">The same characters, drawn by two fonts</h2>
+  <div class="pair">
+    <div><output id="ours"></output><p data-t="ours">With a Kolah font: the cap sits above the dot, as a part of the text.</p></div>
+    <div><output id="theirs"></output><p data-t="theirs">With the font of this device, as in WhatsApp: a plain letter. No caret, no empty box.</p></div>
+  </div>
+  <code id="spell"></code>
+</section>
+
+<style>
+#paste{width:100%;min-height:110px;padding:14px;border:2px solid var(--line);border-radius:10px;background:none;color:inherit;font:28px/1.5 system-ui,sans-serif;direction:ltr}
+#verdict{font-weight:700;font-size:20px;min-height:1.7em}
+#pasted{display:block;direction:ltr;font-size:40px;font-size:clamp(34px,7vw,60px);line-height:1.6;overflow-wrap:anywhere}
+</style>
+<section class="band">
+  <h2 id="check" data-t="check">Has the cap survived the journey?</h2>
+  <p data-t="how">Send the text to yourself, for example in WhatsApp. Copy it there and paste it here. The field uses the font of this device, and below it the same characters appear in a Kolah font.</p>
+  <textarea id="paste" aria-label="Paste here" data-label="paste"></textarea>
+  <p id="verdict" role="status"></p>
+  <output id="pasted"></output>
+  <code id="pastedspell"></code>
+</section>
+
+<style>
+#fonts button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 24px;width:100%;padding:14px 4px 10px;border:0;border-top:2px solid var(--line);border-radius:0;text-align:start;font-weight:400;align-items:end}
+#fonts button[aria-pressed=true]{background:none;color:inherit;border-top-color:var(--hot);box-shadow:inset 0 4px var(--hot)}
+#fonts b{direction:ltr;font-weight:700;font-size:36px;font-size:clamp(34px,8vw,88px);line-height:1.5;text-align:start;overflow:hidden}
+#fonts span{grid-column:1/-1;color:var(--soft)}#fonts strong{color:var(--ink);margin-inline-end:10px;unicode-bidi:isolate}
+</style>
+<section class="band">
+  <h2 data-t="eleven">Eleven fonts, each in black and in blue</h2>
+  <div id="fonts"></div>
+</section>
+
+<style>
+.where{background:var(--field);color:var(--on)}.where dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));grid-gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px clamp(20px,4vw,56px);margin-top:0;margin-bottom:0}
+.where dt{font-weight:700;font-size:20px}.where dd{margin:0}.where .get{margin:28px auto 0;font-weight:700}.where a{color:inherit;text-underline-offset:4px}
+</style>
+<section class="band where">
+  <h2 data-t="where">Where people see it</h2>
+  <dl>
+    <div><dt data-t="w1">Your own app, website or document</dt><dd data-t="d1">Everybody sees the cap when the Kolah font comes with it: on Android, iPhone, iPad, Windows and Mac.</dd></div>
+    <div><dt data-t="w2">WhatsApp, Telegram, Messages, Notes</dt><dd data-t="d2">They draw letters with a font of their own. The characters arrive, but the letter looks plain. No keyboard can change that.</dd></div>
+    <div><dt data-t="w3">To show it there too</dt><dd data-t="d3">The Kolah keyboard for Android sends the word as a picture, with one key.</dd></div>
+  </dl>
+  <p class="get"><a href="https://github.com/bilalahmadq786/Kolah-Keyboard" data-t="get">Get the keyboard and the fonts</a></p>
+</section>
+
+<script>
+{
+  const CAP = "\u034F", $ = (id) => document.getElementById(id);
+  const families = [
+    ["Kolah Sans", "modern", "امروزی"], ["Kolah Phone", "like the letters of Android", "مثل حرف‌های اندروید"],
+    ["Kolah Screen", "like the letters of iPhone and Mac", "مثل حرف‌های آیفون و مک"], ["Kolah Office", "as wide as Arial", "هم‌عرض Arial"],
+    ["Kolah Book", "serif, for reading", "کتابی، برای خواندن"], ["Kolah Elegant", "serif, for titles", "کتابی، برای عنوان"],
+    ["Kolah Round", "round and friendly", "گرد و دوستانه"], ["Kolah Hand", "written by hand", "دست‌نویس"],
+    ["Kolah Script", "joined handwriting", "دست‌نویس پیوسته", 1], ["Kolah Code", "every letter equally wide", "همهٔ حرف‌ها هم‌عرض"],
+    ["Kolah Persian", "English together with Persian and Arabic", "انگلیسی همراه فارسی و عربی"],
+  ];
+  const style = document.createElement("style");
+  style.textContent = families.flatMap(([name, , , single]) => ["", " Blue"].flatMap((colour) =>
+    [[400, "Regular"], [700, single ? "Regular" : "Bold"]].map(([weight, file]) =>
+      `@font-face{font-family:"${name}${colour}";font-weight:${weight};font-display:block;src:url("fonts/web/${(name + colour).split(" ").join("")}-${file}.woff2")}`))).join("");
+  document.head.append(style);
+
+  const FA = {
+    title: "کلاه برای هر حرف", cap: "کلاه روی این حرف", copy: "کاپی کردن متن", copied: "کاپی شد", black: "سیاه", blue: "آبی", bold: "ضخیم",
+    same: "همان نویسه‌ها با دو فونت", ours: "با فونت کلاه: کلاه بالای نقطه می‌نشیند و بخشی از متن است.",
+    theirs: "با فونت خود این دستگاه، مثل واتساپ: حرف ساده. نه علامت ^ و نه مربع خالی.",
+    check: "آیا کلاه سالم رسیده است؟", how: "متن را برای خودتان بفرستید، مثلاً در واتساپ. آنجا کاپی کنید و اینجا بگذارید. این خانه فونت خود دستگاه را دارد و زیر آن همان نویسه‌ها با فونت کلاه دیده می‌شوند.",
+    yes: "بله. کلاه در متن هست: ", no: "نه. در این متن کلاه نیست.", eleven: "یازده فونت، هر کدام سیاه و آبی", where: "کلاه کجا دیده می‌شود",
+    w1: "برنامه، وب‌سایت و سند خودتان", d1: "وقتی فونت کلاه همراهش باشد، همه کلاه را می‌بینند: در اندروید، آیفون، آیپد، ویندوز و مک.",
+    w2: "واتساپ، تلگرام، پیام‌ها، یادداشت‌ها", d2: "این برنامه‌ها حرف‌ها را با فونت خودشان می‌کشند. نویسه‌ها می‌رسند، ولی حرف ساده دیده می‌شود. هیچ کیبوردی نمی‌تواند این را عوض کند.",
+    w3: "برای دیده شدن در آنجا", d3: "کیبورد کلاه برای اندروید با یک کلید کلمه را به شکل تصویر می‌فرستد.", get: "گرفتن کیبورد و فونت‌ها", word: "کلمهٔ شما", paste: "اینجا بگذارید",
+  };
+  const EN = { copied: "Copied", yes: "Yes. Caps in this text: ", no: "No. There is no cap in this text.", word: "Your word", paste: "Paste here" };
+  for (const part of document.querySelectorAll("[data-t]")) EN[part.dataset.t] = part.textContent;
+
+  let words = EN, family = "Kolah Sans", blue = false, bold = true;
+  const spell = (text) => [...text].slice(0, 60).map((one) => "U+" + one.codePointAt(0).toString(16).toUpperCase().padStart(4, "0") + (one === CAP ? " (cap)" : "")).join("  ");
+  const look = (part) => { part.style.fontFamily = `"${family}${blue ? " Blue" : ""}"`; part.style.fontWeight = bold ? 700 : 400; };
+
+  const draw = () => {
+    const text = $("word").value || "MOJi" + CAP + "LM", pasted = $("paste").value;
+    for (const id of ["word", "ours", "pasted"]) look($(id));
+    $("ours").textContent = $("theirs").textContent = text;
+    $("spell").textContent = spell(text);
+    $("pasted").textContent = pasted;
+    $("pastedspell").textContent = spell(pasted);
+    const caps = [...pasted].filter((one) => one === CAP).length;
+    $("verdict").textContent = !pasted ? "" : caps ? words.yes + caps.toLocaleString(document.documentElement.lang) : words.no;
+    for (const [id, on] of [["black", !blue], ["blue", blue], ["bold", bold]]) $(id).setAttribute("aria-pressed", on);
+    $("fonts").innerHTML = families.map(([name, en, fa]) =>
+      `<button data-font="${name}" aria-pressed="${name === family}"><b style="font-family:'${name}';font-weight:${bold ? 700 : 400}">MOJi${CAP}LM</b><b style="font-family:'${name} Blue';font-weight:${bold ? 700 : 400}">MOJi${CAP}LM</b><span><strong>${name}</strong>${words === FA ? fa : en}</span></button>`).join("");
+  };
+  const speak = (language) => {
+    words = language === "fa" ? FA : EN;
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
+    for (const part of document.querySelectorAll("[data-t]")) part.textContent = words[part.dataset.t];
+    for (const part of document.querySelectorAll("[data-label]")) part.setAttribute("aria-label", words[part.dataset.label]);
+    $("language").textContent = language === "fa" ? "English" : "فارسی";
+    $("language").lang = language === "fa" ? "en" : "fa";
+    draw();
+  };
+
+  /** The cap goes on the letter before the cursor, and off again when it is there already. */
+  $("cap").onclick = () => {
+    const field = $("word"), at = field.selectionEnd === null ? field.value.length : field.selectionEnd, before = field.value.slice(0, at), after = field.value.slice(at);
+    const now = before.endsWith(CAP) ? before.slice(0, -1) : after.startsWith(CAP) ? null : /[A-Za-z]$/.test(before) ? before + CAP : before;
+    field.value = now === null ? before + after.slice(1) : now + after;
+    const cursor = now === null ? at : now.length;
+    field.focus();
+    field.setSelectionRange(cursor, cursor);
+    draw();
+  };
+  $("cap").onpointerdown = (event) => event.preventDefault();
+  $("copy").onclick = async () => {
+    try { await navigator.clipboard.writeText($("word").value); }
+    catch (refused) { $("word").select(); document.execCommand("copy"); }
+    $("copy").textContent = words.copied;
+    setTimeout(() => ($("copy").textContent = words.copy), 1500);
+  };
+  $("black").onclick = () => { blue = false; draw(); };
+  $("blue").onclick = () => { blue = true; draw(); };
+  $("bold").onclick = () => { bold = !bold; draw(); };
+  $("language").onclick = () => speak(words === FA ? "en" : "fa");
+  $("fonts").onclick = (event) => { const chosen = event.target.closest("[data-font]"); if (chosen) { family = chosen.dataset.font; draw(); } };
+
+  // tests/ opens this page as index.html?name=…, and tests/web/server.py keeps what was typed.
+  const name = location.protocol === "http:" && new URLSearchParams(location.search).get("name");
+  for (const id of ["word", "paste"]) $(id).addEventListener("input", () => {
+    draw();
+    if (name) fetch(`/save/${name}-${id}.txt`, { method: "POST", body: `${spell($(id).value)}\n${navigator.userAgent}` });
+  });
+  speak(/^(fa|ps|prs)/.test(navigator.language) ? "fa" : "en");
+}
+</script>
+</body>
+</html>
