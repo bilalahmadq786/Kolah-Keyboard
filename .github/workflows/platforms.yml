@@ -27,6 +27,7 @@ jobs:
       - run: tests/apple/run.sh out/${{ matrix.mac }}
       - run: |
           python3 -m venv "$RUNNER_TEMP/python" && "$RUNNER_TEMP/python/bin/pip" install -q pillow
+          "$RUNNER_TEMP/python/bin/python" tests/show.py out/${{ matrix.mac }} "i*.png" "*.log" "about.txt"
           "$RUNNER_TEMP/python/bin/python" tests/judge.py out/${{ matrix.mac }}
         if: always()
       - uses: actions/upload-artifact@v7

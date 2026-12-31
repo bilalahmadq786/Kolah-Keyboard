@@ -95,6 +95,7 @@ jobs:
         if: always()
         run: |
           pip install --break-system-packages -q pillow
+          python3 tests/show.py out/android-${{ matrix.api }} "*-1?-*.png" "*missing*.png" "*browser*.png" "*.txt"
           python3 tests/judge.py out/android-${{ matrix.api }}
       - uses: actions/upload-artifact@v7
         if: always()
