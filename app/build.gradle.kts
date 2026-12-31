@@ -96,7 +96,10 @@ android {
         unitTests.isIncludeAndroidResources = true
         unitTests.all {
             it.maxHeapSize = "3g"
-            it.systemProperty("kolah.pictures", layout.buildDirectory.dir("pictures").get().asFile.path)
+            val pictures = layout.buildDirectory.dir("pictures")
+            it.systemProperty("kolah.pictures", pictures.get().asFile.path)
+            // When nothing has changed, Gradle takes the result from its cache. The pictures belong to it.
+            it.outputs.dir(pictures).withPropertyName("pictures")
         }
     }
 }
