@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kolah Keyboard</string>
+    <string name="language">English with the graduation cap</string>
+    <!-- MOJiLM with the cap on the i: a letter followed by U+034F. See docs/encoding.md. -->
+    <string name="sample" translatable="false">MOJi\u034FLM</string>
+    <string name="intro">An English keyboard that puts a graduation cap on a letter.</string>
+    <string name="step_on">1. Turn the keyboard on</string>
+    <string name="step_on_done">1. The keyboard is on ✓</string>
+    <string name="warning">Android shows a warning here, as it does for every new keyboard.</string>
+    <string name="step_choose">2. Choose the keyboard</string>
+    <string name="step_choose_done">2. The keyboard is chosen ✓</string>
+    <string name="try_it">3. Try it</string>
+    <string name="try_how">Type MOJi, press the key with the cap, and type LM.</string>
+    <string name="field_hint">Write here</string>
+    <string name="characters">%1$s. Characters: %2$s</string>
+    <string name="no_caps">No cap in this text</string>
+    <string name="paste_check">Check a message from another app</string>
+    <string name="paste_note">Copy a message there, for example in WhatsApp, and press here. If the cap has come along, you see it in the field above.</string>
+    <string name="nothing_copied">First copy a text in the other app.</string>
+    <string name="fonts_title">Fonts</string>
+    <string name="fonts_note">Choose how the cap looks above the keys and in pictures. The text itself stays the same in every font.</string>
+    <string name="cap_black">Black</string>
+    <string name="cap_blue">Blue</string>
+    <string name="letters_bold">Bold</string>
+    <string name="share_font">Send this font as a file</string>
+    <string name="where_title">Where people see the cap</string>
+    <string name="where_ours">The cap is a part of the text, and it stays when you copy or send it. People see it wherever a Kolah font draws the text: here, and in your own apps, websites and documents.</string>
+    <string name="where_others">WhatsApp, Telegram and most other apps draw letters with a font of their own, which has no graduation cap. There the same text looks like this:</string>
+    <string name="where_picture">To show the cap there too, press the last key above the letters. It sends the word as a picture.</string>
+    <string name="privacy">This keyboard has no access to the internet. What you type stays on this phone.</string>
+    <string name="licences">Licences of the fonts</string>
+    <string name="no_colours">This version of Android cannot draw coloured letters. The cap stays black.</string>
+    <string name="need_letter">First type an English letter, then press its mark.</string>
+    <string name="no_cap_here">Passwords and addresses must stay without a cap.</string>
+    <string name="cap_hidden">The cap is on the letter. If this app does not show it, send the word as a picture with the last key above the letters.</string>
+    <string name="nothing_to_send">First write the word that becomes a picture.</string>
+    <string name="no_picture">That did not work. Please try again.</string>
+    <string name="key_shift">Capital letter</string>
+    <string name="key_shift_on">Capital letters are on</string>
+    <string name="key_back">Delete</string>
+    <string name="key_space">Space</string>
+    <string name="key_enter">New line</string>
+    <string name="key_search">Search</string>
+    <string name="key_send">Send</string>
+    <string name="key_done">Done</string>
+    <string name="key_go">Go on</string>
+    <string name="key_next">Next keyboard</string>
+    <string name="key_letters">Letters</string>
+    <string name="key_signs">Numbers and signs</string>
+    <string name="key_more_signs">More signs</string>
+    <string name="key_marks">Marks for letters</string>
+    <string name="key_fonts">Choose the font</string>
+    <string name="key_picture">Send as a picture</string>
+    <string name="mark_cap">Graduation cap</string>
+    <string name="mark_acute">Acute</string>
+    <string name="mark_grave">Grave</string>
+    <string name="mark_circumflex">Circumflex</string>
+    <string name="mark_tilde">Tilde</string>
+    <string name="mark_two_dots">Two dots</string>
+    <string name="mark_line">Line above</string>
+    <string name="mark_bow">Bow above</string>
+    <string name="mark_ring">Ring above</string>
+    <string name="mark_dot_above">Dot above</string>
+    <string name="mark_dot_below">Dot below</string>
+    <plurals name="caps">
+        <item quantity="one">%d cap</item>
+        <item quantity="other">%d caps</item>
+    </plurals>
+</resources>

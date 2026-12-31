@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/action" />
+            <corners android:radius="@dimen/key_round" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/key" />
+            <stroke
+                android:width="@dimen/font_edge"
+                android:color="@color/key_lip" />
+            <corners android:radius="@dimen/key_round" />
+        </shape>
+    </item>
+</selector>

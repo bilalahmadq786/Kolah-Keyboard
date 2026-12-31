@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="key_row">42dp</dimen>
+    <dimen name="strip">40dp</dimen>
+    <dimen name="font_card">58dp</dimen>
+    <integer name="font_columns">4</integer>
+    <dimen name="text_key">20dp</dimen>
+    <dimen name="text_cap">28dp</dimen>
+    <dimen name="text_mark">27dp</dimen>
+</resources>

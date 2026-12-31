@@ -12,3 +12,5 @@ __pycache__/
 *.jks
 *.keystore
 *.p12
+# pictures of the tests
+out/

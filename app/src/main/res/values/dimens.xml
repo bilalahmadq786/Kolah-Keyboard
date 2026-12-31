@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="key_row">54dp</dimen>
+    <dimen name="key_gap">2.5dp</dimen>
+    <dimen name="key_round">8dp</dimen>
+    <dimen name="key_lip">1.5dp</dimen>
+    <dimen name="keyboard_room">3dp</dimen>
+    <!-- The strip above the keys: the cap, the word at the cursor, the fonts, the picture. -->
+    <dimen name="strip">50dp</dimen>
+    <dimen name="strip_cap">72dp</dimen>
+    <dimen name="strip_key">50dp</dimen>
+    <!-- The list of the fonts. -->
+    <dimen name="font_card">64dp</dimen>
+    <dimen name="font_gap">3dp</dimen>
+    <dimen name="font_room">4dp</dimen>
+    <dimen name="font_edge">1.5dp</dimen>
+    <integer name="font_columns">2</integer>
+    <!-- In dp and not in sp: a key does not grow, so its letter must not grow out of it. -->
+    <dimen name="text_key">22dp</dimen>
+    <!-- A mark fills less than its size, because the letter below it is only a small circle. -->
+    <dimen name="text_cap">36dp</dimen>
+    <dimen name="text_mark">32dp</dimen>
+    <dimen name="text_small">15dp</dimen>
+    <dimen name="text_word">32dp</dimen>
+    <dimen name="text_name">64dp</dimen>
+    <dimen name="text_font_name">11dp</dimen>
+</resources>
