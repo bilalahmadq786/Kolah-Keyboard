@@ -56,15 +56,18 @@ The Android phones, the iPhone and the iPad were emulators and simulators: the r
 | The app's own field | typing with the keys of the keyboard | **the cap** |
 | Google Messages | typing with the keyboard | text complete, plain letter |
 | Google Messages | the picture key | **the cap**, the picture stands in the message |
-| Chrome on Android | copied in one app, pasted in a web page with a Kolah font | all characters arrive, **the cap** |
-| Chrome on Android | typing with the keyboard into a field with the font of the phone | text complete, plain letter |
+| Chrome on Android | copied in one app, pasted into a field with a Kolah font | all characters arrive, **the cap** |
+| Chrome on Android | pasted, and typed behind it, in a field with the font of the phone | text complete, the page counts two caps, plain letters |
 | Messages on the iPhone | opened with the text | plain letter |
 | An app for iPhone and iPad with the fonts inside | [`samples/apple`](../samples/apple/KolahSample.swift): shown, and pasted into a field | **the cap** |
 | The same app, field with the font of iOS | pasted | text complete, plain letter |
 | TextEdit on the Mac, font installed | a document with Kolah Sans and Kolah Elegant | **the cap** |
 | Clipboard of Android, iPhone, iPad, Mac | copied and read again | all characters the same |
 
-![Copied in Kolah Keyboard and pasted in Chrome, on Android 9, 13, 16 and 17](pictures/paste.png)
+![Chrome on Android 13, 8, 16 and 17: pasted into a field with a Kolah font, then pasted and typed in a field with the font of the phone](pictures/paste.png)
+
+The three pictures on the right show the whole matter. The field draws its text with the font of the phone, so
+the letters are plain. Below it, the page draws the same characters with a Kolah font, and both caps are there.
 
 ![On the iPhone: an app with the fonts inside, Messages, and Safari](pictures/iphone.png)
 
