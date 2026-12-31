@@ -13,24 +13,42 @@
   const [ROW, COLUMN, SIZE, LEFT, BASELINE] = [120, 400, 64, 40, 88];
   const rows = (await (await fetch("/rows.txt")).text())
     .trim().split("\n").map((line) => line.split("\t"));
+  for (const [family, style, file] of rows) {
+    if (!file) continue;
+    const face = new FontFace(family, `url(/fonts/web/${file.replace(".ttf", ".woff2")})`, { weight: weight(style) });
+    document.fonts.add(await face.load());
+  }
   const canvas = document.querySelector("canvas");
   canvas.width = 2 * COLUMN;
   canvas.height = rows.length * ROW;
   const pen = canvas.getContext("2d");
-  pen.fillStyle = "white";
-  pen.fillRect(0, 0, canvas.width, canvas.height);
-  pen.fillStyle = "black";
-  for (const [at, [family, style, file]] of rows.entries()) {
-    const weight = style === "Bold" ? 700 : 400;
-    if (file) {
-      const face = new FontFace(family, `url(/fonts/web/${file.replace(".ttf", ".woff2")})`, { weight });
-      document.fonts.add(await face.load());
-    }
-    const generic = ["system-ui", "sans-serif", "serif", "monospace"].includes(family);
-    pen.font = `${weight} ${SIZE}px ${generic ? family : `"${family}"`}`;
-    pen.fillText("MOJiLM", LEFT, at * ROW + BASELINE);
-    pen.fillText("MOJi\u034FLM", COLUMN + LEFT, at * ROW + BASELINE);
+  draw();
+  // On a slow machine a browser can lose what is drawn first. Then the sheet is drawn once more.
+  for (let go = 0; go < 10 && rows.some((_, at) => empty(0, at) || empty(COLUMN, at)); go++) {
+    await new Promise((done) => setTimeout(done, 1000));
+    draw();
   }
+
+  function weight(style) {
+    return style === "Bold" ? 700 : 400;
+  }
+  function draw() {
+    pen.fillStyle = "white";
+    pen.fillRect(0, 0, canvas.width, canvas.height);
+    pen.fillStyle = "black";
+    for (const [at, [family, style]] of rows.entries()) {
+      const generic = ["system-ui", "sans-serif", "serif", "monospace"].includes(family);
+      pen.font = `${weight(style)} ${SIZE}px ${generic ? family : `"${family}"`}`;
+      pen.fillText("MOJiLM", LEFT, at * ROW + BASELINE);
+      pen.fillText("MOJi\u034FLM", COLUMN + LEFT, at * ROW + BASELINE);
+    }
+  }
+  function empty(x, at) {
+    const dots = pen.getImageData(x, at * ROW, COLUMN, ROW).data;
+    for (let dot = 0; dot < dots.length; dot += 4) if (dots[dot + 3] > 200 && dots[dot] < 100) return false;
+    return true;
+  }
+
   const name = new URLSearchParams(location.search).get("name") ?? "web";
   const picture = await new Promise((done) => canvas.toBlob(done));
   await fetch(`/save/${name}.png`, { method: "POST", body: picture });

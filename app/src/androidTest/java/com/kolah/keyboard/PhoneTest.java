@@ -156,16 +156,24 @@ public class PhoneTest {
         settle();
         picture("10-browser-pasted");
 
-        // Further down the page has a field with the font of the phone.
+        // The keyboard still belongs to that field. Closed, it cannot be taken for the keyboard of the next one.
+        if (phone.hasObject(By.desc(CAP))) phone.pressBack();
+        phone.wait(Until.gone(By.desc(CAP)), WAIT);
+
+        // Further down the page has an empty field with the font of the phone, and counts the caps in it.
         phone.executeShellCommand("am start -p com.android.chrome -a android.intent.action.VIEW -d " + page + "#check");
         // An old browser may still be moving the page, and then a touch goes beside the field.
         for (int go = 0; go < 4 && !phone.hasObject(By.desc(CAP)); go++) {
             settle();
-            webField().click();
+            UiObject2 empty = webField();
+            if (empty != null) empty.click();
             phone.wait(Until.hasObject(By.desc(CAP)), 6_000);
         }
         settle();
+        phone.pressKeyCode(KeyEvent.KEYCODE_V, KeyEvent.META_CTRL_ON);
+        assertTrue("the pasted cap has not arrived", pageSays("Caps in this text: 1"));
         type(NAME);
+        assertTrue("the typed cap has not arrived", pageSays("Caps in this text: 2"));
         settle();
         picture("11-browser-typed");
     }
@@ -233,6 +241,15 @@ public class PhoneTest {
                 .filter(field -> field.getVisibleBounds().height() > 60)
                 .findFirst()
                 .orElse(null);
+    }
+
+    /** Whether these words appear on the page. Older browsers tell them to a screen reader in another way. */
+    private boolean pageSays(String words) {
+        for (long end = SystemClock.uptimeMillis() + WAIT; SystemClock.uptimeMillis() < end; SystemClock.sleep(500)) {
+            lookAgain();
+            if (phone.hasObject(By.textContains(words)) || phone.hasObject(By.descContains(words))) return true;
+        }
+        return false;
     }
 
     private UiObject2 find(BySelector what) {
