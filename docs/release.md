@@ -43,7 +43,10 @@ makes an app that can be installed at once.
 
 ## Google and apps from outside the Play Store
 
-From January 2027 Google extends its registration of developers step by step to the whole world. On phones
-with Google's services, an app whose developer is not registered can then be installed only through an
-"advanced" way that takes a day once. Registering under the owner's name, or publishing in the Play Store,
-avoids that. Both are up to the owner, and neither is needed to use the app now.
+From January 2027 Google extends its [registration of developers](https://developer.android.com/developer-verification)
+to all countries, over several months. On phones with Google's services, an app whose developer is not
+registered can then be installed only through an "advanced" way that has to be set up once.
+
+There are three ways to avoid that, and all are up to the owner: registering with Google, publishing in the
+Play Store, or, for up to 20 devices, Google's account for students and hobbyists, which needs neither an
+identity document nor a fee. None of them is needed to use the app today.
