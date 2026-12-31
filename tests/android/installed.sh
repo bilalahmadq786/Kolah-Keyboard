@@ -6,6 +6,11 @@ set -euo pipefail
 apk=$1 picture=$2
 keyboard=com.kolah.keyboard/.KolahKeyboard
 adb install -r "$apk"
+# Android reads the keyboards of a new app a moment after it is installed.
+for _ in $(seq 30); do
+  if adb shell ime list -a -s | grep -q "$keyboard"; then break; fi
+  sleep 1
+done
 adb shell ime enable $keyboard
 adb shell ime set $keyboard
 adb shell am start -W -n com.kolah.keyboard/.MainActivity
